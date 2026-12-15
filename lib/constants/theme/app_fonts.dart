@@ -18,7 +18,7 @@ class AppTextStyles {
     fontFamily: fontFamily,
     fontSize: 12.0,
     fontWeight: FontWeight.normal,
-    color: AppColors.textLightGray,
+    color: Color.fromARGB(255, 234, 230, 230),
   );
   static const TextStyle headingBlack = TextStyle(
     fontFamily: fontFamily,
@@ -30,7 +30,13 @@ class AppTextStyles {
     fontFamily: fontFamily,
     fontSize: 16.0,
     fontWeight: FontWeight.bold,
-    color: AppColors.textgray,
+    color: AppColors.textDarkGray,
+  );
+  static const TextStyle headingyellow = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16.0,
+    fontWeight: FontWeight.bold,
+    color: AppColors.textYellow,
   );
 
   static const TextStyle subtitleBlack = TextStyle(

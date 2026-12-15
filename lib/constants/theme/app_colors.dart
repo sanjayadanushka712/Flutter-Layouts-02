@@ -10,7 +10,7 @@ class AppColors {
   static const Color textWhite = Colors.white;
   static const Color textLightGray = Color(0xFFC3C3C3);
   static const Color textgrayWhite = Color(0xFFD9D9D9);
-  static const Color textPurple = Color(0xFF9E00FF);
+  static const Color bgPurple = Color(0xFF9E00FF);
   static const Color textYellow = Color(0xFFFFE500);
   static const Color textGreen = Color(0xFF06FFA5);
   static const Color textOrange = Color(0xFFFF9900);
