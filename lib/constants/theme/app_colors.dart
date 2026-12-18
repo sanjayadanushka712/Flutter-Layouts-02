@@ -34,4 +34,5 @@ class AppColors {
   static const Color electricPurple = Color(0xFFCC00FF); // 100% opacity
   static const Color lightElectricPurple = Color(0x4ACC00FF); // 29% opacity
   static const Color magentaPurple = Color(0xFFDB00FF);
+  static const Color strokeGray = Color(0xFF2C2828);
 }

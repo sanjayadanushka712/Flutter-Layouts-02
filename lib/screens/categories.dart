@@ -1,3 +1,4 @@
+import 'package:grocessary_layout_practice/widgets/numbered_list_tem.dart';
 import 'package:material_ui/material_ui.dart'; // <-- Make sure this is flutter/material.dart
 import 'package:grocessary_layout_practice/constants/theme/app_colors.dart';
 import 'package:grocessary_layout_practice/constants/theme/app_fonts.dart';
@@ -116,6 +117,80 @@ class Categories extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+            SizedBox(height: 16),
+            Text(
+              'Categories',
+              style: AppTextStyles.headingBlack.copyWith(fontSize: 20),
+            ),
+            SizedBox(height: 16),
+            Container(
+              decoration: BoxDecoration(
+                // color: AppColors.strokeGray,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppColors.textLightGray, // Stroke color
+                  width: 7.0, // Stroke thickness
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 16),
+                    Text(
+                      'Categories',
+                      style: AppTextStyles.headingBlack.copyWith(fontSize: 24),
+                    ),
+                    SizedBox(height: 16),
+                    AutoNumberedList(
+                      items: [
+                        'Vegetables are parts of plants that are consumed by humans..',
+                        'Vegetables are parts of plants that are consumed by humans.',
+                        'Vegetables are parts of plants that are consumed by humans..',
+                        'Vegetables are parts of plants that are consumed by humans...',
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: const Color(
+                            0x4FCACACA,
+                          ), // Optional subtle background
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: Colors.grey.shade300,
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: const [
+                              Icon(Icons.star, color: Colors.amber, size: 30),
+                              SizedBox(width: 2),
+                              Icon(Icons.star, color: Colors.amber, size: 30),
+                              SizedBox(width: 2),
+                              Icon(Icons.star, color: Colors.amber, size: 30),
+                              SizedBox(width: 2),
+                              Icon(Icons.star, color: Colors.amber, size: 30),
+                              SizedBox(width: 2),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.textPrimary,
+                                size: 30,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
