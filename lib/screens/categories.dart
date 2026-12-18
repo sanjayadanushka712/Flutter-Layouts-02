@@ -1,10 +1,12 @@
-import 'package:grocessary_layout_practice/widgets/numbered_list_tem.dart';
-import 'package:material_ui/material_ui.dart'; // <-- Make sure this is flutter/material.dart
+import 'package:grocessary_layout_practice/constants/app_strings.dart';
 import 'package:grocessary_layout_practice/constants/theme/app_colors.dart';
 import 'package:grocessary_layout_practice/constants/theme/app_fonts.dart';
-import 'package:grocessary_layout_practice/screens/home.dart';
+import 'package:grocessary_layout_practice/widgets/app_back_button.dart';
 import 'package:grocessary_layout_practice/widgets/category_card.dart';
+import 'package:grocessary_layout_practice/widgets/numbered_list_tem.dart';
 import 'package:grocessary_layout_practice/widgets/promo_banner.dart';
+import 'package:grocessary_layout_practice/widgets/section_title.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Categories extends StatelessWidget {
   const Categories({super.key});
@@ -16,19 +18,10 @@ class Categories extends StatelessWidget {
         backgroundColor: AppColors.textWhite,
         elevation: 0,
         centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () {
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (context) => const Home()),
-              (route) => false,
-            );
-          },
-        ),
-        title: Text(
-          'Categories',
-          style: AppTextStyles.headingBlack.copyWith(fontSize: 20),
+        leading: const AppBackButton(),
+        title: const SectionTitle(
+          title: AppStrings.categories,
+          style: AppTextStyles.screenTitle,
         ),
       ),
       // SingleChildScrollView prevents vertical overflow on smaller screens
@@ -38,18 +31,17 @@ class Categories extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const PromoBanner(
-              heading: "Get 100% off on Groceries Plus T&C Apply",
-              subText: "Sped payments with master and visa",
+              heading: AppStrings.promoHeading,
+              subText: AppStrings.promoSubText,
             ),
             const SizedBox(height: 16),
-            Text(
-              'Categories',
-              style: AppTextStyles.headingBlack.copyWith(fontSize: 20),
+            const SectionTitle(
+              title: AppStrings.categories,
+              style: AppTextStyles.screenTitle,
             ),
             const SizedBox(height: 8),
             Row(
               children: [
-                // Wrap each CategoryCard in Expanded so they share the Row width 50/50
                 Expanded(
                   child: CategoryCard(
                     heading: 'Vegetables & Fruits',
@@ -73,7 +65,6 @@ class Categories extends StatelessWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                // Wrap each CategoryCard in Expanded so they share the Row width 50/50
                 Expanded(
                   child: CategoryCard(
                     heading: 'Cooking & Elements',
@@ -97,7 +88,6 @@ class Categories extends StatelessWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                // Wrap each CategoryCard in Expanded so they share the Row width 50/50
                 Expanded(
                   child: CategoryCard(
                     heading: 'Vegetables & Fruits',
@@ -111,26 +101,25 @@ class Categories extends StatelessWidget {
                   child: CategoryCard(
                     heading: 'Transport & Vehicles',
                     subText: '20+ more ...',
-                    containerColor: AppColors.magentaPurple,
+                    containerColor: AppColors.electricPurple,
                     backgroundColor: AppColors.lightElectricPurple,
                     borderColor: AppColors.electricPurple,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 16),
-            Text(
-              'Categories',
-              style: AppTextStyles.headingBlack.copyWith(fontSize: 20),
+            const SizedBox(height: 16),
+            const SectionTitle(
+              title: AppStrings.categories,
+              style: AppTextStyles.screenTitle,
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Container(
               decoration: BoxDecoration(
-                // color: AppColors.strokeGray,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: AppColors.textLightGray, // Stroke color
-                  width: 7.0, // Stroke thickness
+                  color: AppColors.textLightGray,
+                  width: 7.0,
                 ),
               ),
               child: Padding(
@@ -138,13 +127,13 @@ class Categories extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(height: 16),
-                    Text(
-                      'Categories',
-                      style: AppTextStyles.headingBlack.copyWith(fontSize: 24),
+                    const SizedBox(height: 16),
+                    const SectionTitle(
+                      title: AppStrings.categories,
+                      style: AppTextStyles.largeTitle,
                     ),
-                    SizedBox(height: 16),
-                    AutoNumberedList(
+                    const SizedBox(height: 16),
+                    const AutoNumberedList(
                       items: [
                         'Vegetables are parts of plants that are consumed by humans..',
                         'Vegetables are parts of plants that are consumed by humans.',
@@ -156,27 +145,41 @@ class Categories extends StatelessWidget {
                       padding: const EdgeInsets.all(8.0),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: const Color(
-                            0x4FCACACA,
-                          ), // Optional subtle background
+                          color: AppColors.overlayGray,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: Colors.grey.shade300,
+                            color: AppColors.divider,
                             width: 1.5,
                           ),
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
+                        child: const Padding(
+                          padding: EdgeInsets.all(8.0),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: const [
-                              Icon(Icons.star, color: Colors.amber, size: 30),
+                            children: [
+                              Icon(
+                                Icons.star,
+                                color: AppColors.starAmber,
+                                size: 30,
+                              ),
                               SizedBox(width: 2),
-                              Icon(Icons.star, color: Colors.amber, size: 30),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.starAmber,
+                                size: 30,
+                              ),
                               SizedBox(width: 2),
-                              Icon(Icons.star, color: Colors.amber, size: 30),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.starAmber,
+                                size: 30,
+                              ),
                               SizedBox(width: 2),
-                              Icon(Icons.star, color: Colors.amber, size: 30),
+                              Icon(
+                                Icons.star,
+                                color: AppColors.starAmber,
+                                size: 30,
+                              ),
                               SizedBox(width: 2),
                               Icon(
                                 Icons.star,

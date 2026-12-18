@@ -35,7 +35,7 @@ class PromoBanner extends StatelessWidget {
           children: [
             Text(
               heading,
-              style: AppTextStyles.headingyellow.copyWith(
+              style: AppTextStyles.headingYellow.copyWith(
                 color: AppColors.textOrange,
               ),
             ),

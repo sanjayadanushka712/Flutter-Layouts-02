@@ -1,11 +1,15 @@
 import 'package:grocessary_layout_practice/constants/theme/app_colors.dart';
 import 'package:grocessary_layout_practice/constants/theme/app_fonts.dart';
+import 'package:grocessary_layout_practice/screens/categories.dart';
+import 'package:grocessary_layout_practice/screens/product_details.dart';
+import 'package:grocessary_layout_practice/widgets/circle_icon_button.dart';
 import 'package:grocessary_layout_practice/widgets/custom_container1.dart';
 import 'package:grocessary_layout_practice/widgets/custom_container2.dart';
+import 'package:grocessary_layout_practice/widgets/section_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Home extends StatelessWidget {
-  const new({super.key});
+  const Home({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,19 +18,18 @@ class Home extends StatelessWidget {
         backgroundColor: AppColors.textWhite,
         elevation: 0,
         titleSpacing: 8, // Keeps the title close to the leading icon
-        leading: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            decoration: const BoxDecoration(
-              color: AppColors.bgPurple,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.location_on_rounded,
-              color: AppColors.textWhite,
-              size: 22,
-            ),
-          ),
+        leading: CircleIconButton(
+          icon: Icons.location_on_rounded,
+          backgroundColor: AppColors.bgPurple,
+          iconColor: AppColors.textWhite,
+          padding: const EdgeInsets.all(8),
+          tooltip: 'Product details',
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProductDetails()),
+            );
+          },
         ),
         title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,29 +41,24 @@ class Home extends StatelessWidget {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12.0),
-            child: InkWell(
+            padding: const EdgeInsets.only(right: 12),
+            child: CircleIconButton(
+              icon: Icons.shopping_bag_outlined,
+              backgroundColor: AppColors.textLightOrange,
+              iconColor: AppColors.textWhite,
+              padding: const EdgeInsets.all(10),
+              tooltip: 'Categories',
               onTap: () {
-                // Handle gift/rewards tap
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const Categories()),
+                );
               },
-              customBorder: const CircleBorder(),
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: const BoxDecoration(
-                  color: AppColors.textLightOrange,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.shopping_bag_outlined,
-                  color: AppColors.textWhite,
-                  size: 22,
-                ),
-              ),
             ),
           ),
         ],
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(12.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,76 +71,83 @@ class Home extends StatelessWidget {
                 hintText: 'Search here',
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: AppColors.textgrayWhite, // Or AppColors.cardSurface
+                fillColor: AppColors.textgrayWhite,
                 contentPadding: const EdgeInsets.symmetric(vertical: 0),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30.0),
-                  borderSide:
-                      BorderSide.none, // Hides default underline/outline
+                  borderSide: BorderSide.none,
                 ),
               ),
             ),
-            SizedBox(height: 16),
-            Text("Explore Categories", style: AppTextStyles.headingBlack),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
+            const SectionTitle(
+              title: 'Explore Categories',
+              style: AppTextStyles.headingBlack,
+            ),
+            const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
                   child: InfoCardContainer(
                     heading: 'Vegetables',
-                    subText: 'Vegetables are parts of plants that are consumed by humans...',
+                    subText:
+                        'Vegetables are parts of plants that are consumed by humans...',
                     headingStyle: AppTextStyles.headingWhite,
                     subTextStyle: AppTextStyles.subtitleWhite,
                     containerColor: AppColors.textGreen,
-                    backgroundColor: AppColors.bgPurple, // Container fill color
+                    backgroundColor: AppColors.bgPurple,
                   ),
                 ),
-                SizedBox(width: 16),
+                const SizedBox(width: 16),
                 Expanded(
                   child: InfoCardContainer(
                     heading: 'Fish & Meat',
-                    subText: 'Fish is the flesh of an animal used for food, and by that definition...',
+                    subText:
+                        'Fish is the flesh of an animal used for food, and by that definition...',
                     headingStyle: AppTextStyles.headingWhite,
                     subTextStyle: AppTextStyles.subtitleWhite,
                     containerColor: AppColors.textGreen,
-                    backgroundColor: AppColors.bgPurple, // Container fill color
+                    backgroundColor: AppColors.bgPurple,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
                   child: InfoCardContainer(
                     heading: 'Vegetables',
-                    subText: 'Vegetables are parts of plants that are consumed by humans...',
+                    subText:
+                        'Vegetables are parts of plants that are consumed by humans...',
                     headingStyle: AppTextStyles.headingBlack,
                     subTextStyle: AppTextStyles.subtitleBlack,
                     containerColor: AppColors.textYellow,
-                    backgroundColor:
-                        AppColors.textOrange, // Container fill color
+                    backgroundColor: AppColors.textOrange,
                   ),
                 ),
-                SizedBox(width: 16),
+                const SizedBox(width: 16),
                 Expanded(
                   child: InfoCardContainer(
                     heading: 'Fish & Meat',
-                    subText: 'Fish is the flesh of an animal used for food, and by that definition...',
+                    subText:
+                        'Fish is the flesh of an animal used for food, and by that definition...',
                     headingStyle: AppTextStyles.headingBlack,
                     subTextStyle: AppTextStyles.subtitleBlack,
                     containerColor: AppColors.textYellow,
-                    backgroundColor:
-                        AppColors.textOrange, // Container fill color
+                    backgroundColor: AppColors.textOrange,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 16),
-            Text("For Sale and Low Cost", style: AppTextStyles.headingBlack),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
+            const SectionTitle(
+              title: 'For Sale and Low Cost',
+              style: AppTextStyles.headingBlack,
+            ),
+            const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -154,10 +159,10 @@ class Home extends StatelessWidget {
                     headingStyle: AppTextStyles.headingWhite,
                     subTextStyle: AppTextStyles.subtitleWhite,
                     containerColor: AppColors.textGreen,
-                    backgroundColor: AppColors.bgPurple, // Container fill color
+                    backgroundColor: AppColors.bgPurple,
                   ),
                 ),
-                SizedBox(width: 16),
+                const SizedBox(width: 16),
                 Expanded(
                   child: InfoCardContainer2(
                     heading: 'Coffee and Tea',
@@ -166,7 +171,7 @@ class Home extends StatelessWidget {
                     headingStyle: AppTextStyles.headingWhite,
                     subTextStyle: AppTextStyles.subtitleWhite,
                     containerColor: AppColors.textGreen,
-                    backgroundColor: AppColors.bgPurple, // Container fill color
+                    backgroundColor: AppColors.bgPurple,
                   ),
                 ),
               ],

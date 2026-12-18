@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:grocessary_layout_practice/constants/theme/app_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CategoryCard extends StatelessWidget {
   final String heading;
@@ -36,15 +36,11 @@ class CategoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    heading,
-                    style: AppTextStyles.headingBlack.copyWith(fontSize: 14),
-                    // Removed maxLines: 1 and overflow so text wraps to the next line naturally
-                  ),
+                  Text(heading, style: AppTextStyles.cardHeading),
                   const SizedBox(height: 8),
                   Text(
                     subText,
-                    style: AppTextStyles.subtitleBlack.copyWith(fontSize: 11),
+                    style: AppTextStyles.cardSubtext,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),

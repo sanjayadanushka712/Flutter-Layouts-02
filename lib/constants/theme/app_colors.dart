@@ -5,6 +5,8 @@ class AppColors {
 
   static const Color textgray = Color(0x783B3636);
   static const Color textBlack = Colors.black;
+  static const Color textBlack54 = Color(0x99000000); // Colors.black54
+  static const Color textBlack87 = Color(0xDE000000); // Colors.black87
   static const Color textPrimary = Color(0xFF3B3636);
   static const Color textDarkGray = Color(0xFF686060);
   static const Color textWhite = Colors.white;
@@ -35,4 +37,15 @@ class AppColors {
   static const Color lightElectricPurple = Color(0x4ACC00FF); // 29% opacity
   static const Color magentaPurple = Color(0xFFDB00FF);
   static const Color strokeGray = Color(0xFF2C2828);
+
+  // Shared surface / accent colors
+  static const Color subtitleLight = Color(0xFFEAE6E6); // subtitleWhite text
+  static const Color divider = Color(0xFFE0E0E0);
+  static const Color badgeYellow = Color(0xFFFFE600); // Number badges
+  static const Color surfaceGray = Color(0xFFF2F2F2); // Weight pill
+  static const Color productIcon = Color(0xBF333333); // Image placeholder icon
+  static const Color payGradientStart = Color(0xFFD529E8);
+  static const Color payGradientEnd = Color(0xFFF6C244);
+  static const Color starAmber = Color(0xFFFFC107); // Colors.amber
+  static const Color overlayGray = Color(0x4FCACACA); // Rating card fill
 }

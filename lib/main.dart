@@ -1,15 +1,18 @@
-import 'package:grocessary_layout_practice/screens/categories.dart';
-import 'package:material_ui/material_ui.dart'; // Or 'package:material_ui/material_ui.dart' if using the separate package
+import 'package:grocessary_layout_practice/screens/home.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key}); // Fixed constructor name
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: Categories());
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const Home(),
+    );
   }
 }

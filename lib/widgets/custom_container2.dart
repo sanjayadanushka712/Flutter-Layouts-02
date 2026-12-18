@@ -56,7 +56,7 @@ class InfoCardContainer2 extends StatelessWidget {
                   children: [
                     Text(subText, style: subTextStyle),
                     const SizedBox(height: 8),
-                    Text(price, style: AppTextStyles.headingyellow),
+                    Text(price, style: AppTextStyles.headingYellow),
                   ],
                 ),
                 GestureDetector(

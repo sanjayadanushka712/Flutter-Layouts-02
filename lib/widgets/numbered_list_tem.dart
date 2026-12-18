@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:grocessary_layout_practice/constants/theme/app_colors.dart';
+import 'package:grocessary_layout_practice/constants/theme/app_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AutoNumberedList extends StatelessWidget {
   final List<String> items;
@@ -41,18 +42,10 @@ class AutoNumberedList extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: badgeColor,
                   borderRadius: BorderRadius.circular(borderRadius),
-                  // border: Border.all(
-                  //   color: numberColor.withValues(alpha: 0.5),
-                  //   width: 1.5,
-                  // ),
                 ),
                 child: Text(
                   '$number',
-                  style: TextStyle(
-                    color: numberColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                  ),
+                  style: AppTextStyles.numberBadge.copyWith(color: numberColor),
                 ),
               ),
               const SizedBox(width: 12),
@@ -62,7 +55,7 @@ class AutoNumberedList extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 4.0),
                   child: Text(
                     items[index],
-                    style: const TextStyle(fontSize: 15, height: 1.4),
+                    style: AppTextStyles.listItemText,
                   ),
                 ),
               ),
